@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "name": "LarkOps Five Tables",
+  "description": "飞书多维表格最小可用五表：项目总账、子任务、BUG、文档库、规范与定义。注意：这是结构描述，不是可直接导入的 Base 快照；按字段手工创建或写脚本创建。",
+  "tables": [
+    {
+      "name": "项目总账",
+      "purpose": "主任务：结果、验收、阶段、版本",
+      "fields": [
+        { "name": "编号", "type": "text", "required": true },
+        { "name": "名字", "type": "text", "required": true },
+        { "name": "一句话", "type": "text" },
+        { "name": "原始诉求", "type": "text" },
+        { "name": "状态", "type": "select", "options": ["进行中", "待开始", "已完成", "技术封存"] },
+        { "name": "阶段", "type": "select", "options": ["点子", "需求调研", "技术调研", "技术方案", "产品设计", "交互设计", "UI 设计", "开发", "用例撰写", "测试", "上线", "版本复盘"] },
+        { "name": "序列", "type": "select", "options": ["产研", "销售", "推广", "运营", "项目管理"] },
+        { "name": "优先级", "type": "select", "options": ["P0 阻断", "P1 高", "P2 中", "P3 低"] },
+        { "name": "顺序", "type": "number" },
+        { "name": "验收标准", "type": "text" },
+        { "name": "目标版本", "type": "select", "options": ["V1.0", "V1.1", "V2", "管理", "运营"] },
+        { "name": "子任务明细", "type": "link", "link_table": "子任务", "multiple": true },
+        { "name": "关联文档", "type": "link", "link_table": "文档库", "multiple": true },
+        { "name": "证据", "type": "text" },
+        { "name": "最近更新", "type": "datetime" },
+        { "name": "工期", "type": "text" },
+        { "name": "说明", "type": "text" },
+        { "name": "代码版本", "type": "text" }
+      ]
+    },
+    {
+      "name": "子任务",
+      "purpose": "可执行交付物：状态、处置、证据",
+      "fields": [
+        { "name": "编号", "type": "text", "required": true },
+        { "name": "子任务", "type": "text", "required": true },
+        { "name": "上级子任务", "type": "link", "link_table": "子任务", "multiple": true },
+        { "name": "所属主任务", "type": "link", "link_table": "项目总账", "multiple": true },
+        { "name": "状态", "type": "select", "options": ["待开始", "进行中", "已完成", "技术封存"] },
+        { "name": "阶段", "type": "select", "options": ["点子", "需求调研", "技术调研", "技术方案", "产品设计", "交互设计", "UI 设计", "开发", "用例撰写", "测试", "上线", "版本复盘"] },
+        { "name": "序列", "type": "select", "options": ["产研", "销售", "推广", "运营", "项目管理"] },
+        { "name": "类型", "type": "select", "options": ["开发", "测试", "决策", "调研", "设计", "运营", "交付"] },
+        { "name": "优先级", "type": "select", "options": ["P0 阻断", "P1 高", "P2 中", "P3 低"] },
+        { "name": "处置", "type": "select", "options": ["正常", "已合并", "已延期", "已接受", "不修复", "阻塞", "技术封存"] },
+        { "name": "闭环", "type": "select", "options": ["产研", "销售", "推广"] },
+        { "name": "目标版本", "type": "select", "options": ["V1.0", "V1.1", "V2", "管理", "运营"] },
+        { "name": "V1阻断", "type": "select", "options": ["是", "否"] },
+        { "name": "说明", "type": "text" },
+        { "name": "证据", "type": "text" },
+        { "name": "关联文档", "type": "link", "link_table": "文档库", "multiple": true },
+        { "name": "最近更新", "type": "datetime" },
+        { "name": "关闭条件", "type": "text" },
+        { "name": "代码版本", "type": "text" }
+      ]
+    },
+    {
+      "name": "BUG",
+      "purpose": "缺陷：复现、根因、修复、验证",
+      "fields": [
+        { "name": "编号", "type": "text", "required": true },
+        { "name": "标题", "type": "text", "required": true },
+        { "name": "严重度", "type": "select", "options": ["P0 阻断", "P1 高", "P2 中", "P3 低"] },
+        { "name": "状态", "type": "select", "options": ["待修", "修复中", "已修复", "已验证", "不修复", "技术封存"] },
+        { "name": "复现步骤", "type": "text" },
+        { "name": "期望", "type": "text" },
+        { "name": "实际", "type": "text" },
+        { "name": "根因", "type": "text" },
+        { "name": "修复版本", "type": "text" },
+        { "name": "关联子任务", "type": "link", "link_table": "子任务", "multiple": true },
+        { "name": "证据", "type": "text" },
+        { "name": "最近更新", "type": "datetime" }
+      ]
+    },
+    {
+      "name": "文档库",
+      "purpose": "证据：文档、版本、在线链接",
+      "fields": [
+        { "name": "文档", "type": "text", "required": true },
+        { "name": "类型", "type": "select", "options": ["需求", "技术设计", "交互与UI", "测试用例", "方案", "进度与收口", "商业与定价", "规范与总纲", "路线与计划"] },
+        { "name": "状态", "type": "select", "options": ["现行", "历史", "建议归档", "建议删除"] },
+        { "name": "版本", "type": "text" },
+        { "name": "关联任务编号", "type": "text" },
+        { "name": "路径", "type": "text" },
+        { "name": "在线链接", "type": "text" },
+        { "name": "日期", "type": "date" }
+      ]
+    },
+    {
+      "name": "规范与定义",
+      "purpose": "决策：流程、字段、门禁、版本",
+      "fields": [
+        { "name": "编号", "type": "text", "required": true },
+        { "name": "名称", "type": "text", "required": true },
+        { "name": "类别", "type": "select", "options": ["流程", "字段", "设计", "测试", "发布", "文案", "版本"] },
+        { "name": "版本", "type": "text" },
+        { "name": "状态", "type": "select", "options": ["现行", "历史", "草案"] },
+        { "name": "适用范围", "type": "text" },
+        { "name": "正文/链接", "type": "text" },
+        { "name": "最近更新", "type": "datetime" }
+      ]
+    }
+  ]
+}
